@@ -1,0 +1,13 @@
+{
+  "name": "omnidesk",
+  "version": "2.0.1",
+  "private": true,
+  "description": "OmniDesk — Modern Virtual Desktop Manager & Focus Guard for Windows 11",
+  "scripts": {
+    "dev": "cargo tauri dev",
+    "build": "cargo tauri build"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "license": "MIT"
+}
