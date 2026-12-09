@@ -1,16 +1,16 @@
 # OmniDesk
 
-OmniDesk manages separate Win32 desktops in the current Windows session. Open a workspace from the desktop picker or set separate shortcuts for creating and switching desktops.
+OmniDesk creates separate Win32 desktops inside your Windows session. Open a workspace for testing an app or keep a second set of windows available while you work. The picker shows which desktop is active, and the tray and configurable hotkeys give you ways to switch without bringing up the picker first.
 
-Download [OmniDesk for Windows](https://github.com/Kanso-Soft/OmniDesk/releases/latest).
+[Download OmniDesk for Windows](https://github.com/Kanso-Soft/OmniDesk/releases/latest).
 
 ![OmniDesk desktop picker with the active desktop, a saved session, and sandbox workspaces](docs/screenshots/overview.png)
 
-*Desktop picker with example workspaces.*
+## Working across desktops
 
-## How it works
+Use Peek & Return to summon the picker from any desktop, then press the shortcut again or Escape to return. You can save a desktop's app list and ask OmniDesk to relaunch it later. Windows Job Objects let OmniDesk clean up the processes it launched and owns when you close a workspace.
 
-The Rust backend manages `HDESK` handles and uses Windows Job Objects to clean up the processes OmniDesk launches and owns. Apps on a separate desktop still run under your Windows account and retain that account’s permissions.
+Window Sandbox gives apps a separate desktop with the usual profile directories. Full Sandbox also supplies separate application-data and temporary directories to the processes it launches. Both modes run those apps with your Windows account's permissions.
 
 ## Build on Windows
 
