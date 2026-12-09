@@ -4,9 +4,9 @@ OmniDesk manages separate Win32 desktops in the current Windows session. Open a 
 
 Download [OmniDesk for Windows](https://github.com/Kanso-Soft/OmniDesk/releases/latest).
 
-![OmniDesk options for configuring desktop shortcuts](docs/screenshots/overview.png)
+![OmniDesk desktop picker with the active desktop, a saved session, and sandbox workspaces](docs/screenshots/overview.png)
 
-*English frontend preview.*
+*Desktop picker with example workspaces.*
 
 ## How it works
 
