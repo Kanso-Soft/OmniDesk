@@ -1,0 +1,46 @@
+[package]
+name = "omnidesk"
+version = "2.0.1"
+license = "MIT"
+description = "OmniDesk - Modern Virtual Desktops for Windows 11"
+authors = ["Ampere"]
+edition = "2021"
+default-run = "OmniDesk"
+
+[[bin]]
+name = "OmniDesk"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "image-ico"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+winreg = "0.52"
+window-vibrancy = "0.8.0"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+    "Win32_System_StationsAndDesktops",
+    "Win32_Security",
+    "Win32_UI_Shell",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Console",
+    "Win32_System_SystemInformation",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Dwm"
+] }

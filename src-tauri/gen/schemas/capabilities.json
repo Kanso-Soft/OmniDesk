@@ -1,0 +1,1 @@
+{"app-version":{"identifier":"app-version","description":"Read the installed OmniDesk version.","local":true,"windows":["main"],"permissions":["core:app:allow-version"]}}
