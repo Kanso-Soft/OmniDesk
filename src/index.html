@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniDesk</title>
+  <link rel="stylesheet" href="style.css?v=3.0">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <img src="icon.png" class="brand-logo" alt="OmniDesk">
+      <span class="brand-name">OmniDesk</span>
+    </div>
+
+    <div class="controls" data-tauri-drag-region="false">
+      <div class="lang-switcher" data-tauri-drag-region="false" role="group" data-i18n-aria-label="titlebar.langLabel" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en" data-tauri-drag-region="false" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="uk" data-tauri-drag-region="false" aria-pressed="false">UK</button>
+        <button type="button" class="lang-btn" data-lang="ru" data-tauri-drag-region="false" aria-pressed="false">RU</button>
+      </div>
+      <button class="icon-btn icon-btn-heal" id="btn-repair-exit" data-tauri-drag-region="false" data-i18n-title="titlebar.repairExit" title="Exit + restart Audio &amp; Explorer (fixes stuck system volume overlay)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21.5 2v6h-6"/>
+          <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btn-toggle-options" data-tauri-drag-region="false" data-i18n-title="titlebar.options" title="Options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      <button class="win-btn" id="btn-minimize" data-tauri-drag-region="false" data-i18n-title="titlebar.minimize" title="Minimize">
+        <svg viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="win-btn" id="btn-maximize" data-tauri-drag-region="false" data-i18n-title="titlebar.maxRestore" title="Maximize / Restore">
+        <svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>
+      </button>
+      <button class="win-btn win-close" id="btn-close" data-tauri-drag-region="false" data-i18n-title="titlebar.close" title="Hide to tray">
+        <svg viewBox="0 0 10 10"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: 2x2 Desktop Switcher -->
+  <div class="view-panel" id="view-switcher">
+    <div class="quad-grid" id="quad-grid">
+      <!-- 4 desktop quadrants rendered by JS -->
+    </div>
+  </div>
+
+  <!-- VIEW 2: Options Dialog -->
+  <div class="view-panel hidden" id="view-options">
+    <div class="options-container">
+      <div class="options-header">
+        <img src="icon.png" class="options-icon" alt="OmniDesk">
+        <div class="options-meta">
+          <div class="options-title">OmniDesk v2.0</div>
+          <div class="options-sub" data-i18n="options.sub">Modern Virtual Desktops for Windows 10 &amp; 11</div>
+        </div>
+      </div>
+
+      <p class="options-desc" data-i18n="options.desc">
+        OmniDesk provides independent virtual desktops. You can quickly create and switch between them using hotkeys or the system tray icon.
+      </p>
+
+      <div class="options-grid">
+        <!-- Section 1: Desktop Switching Hotkeys -->
+        <div class="options-section">
+          <div class="options-section-label" data-i18n="options.section.switching">Desktop switching hotkeys:</div>
+          <div class="modifiers-row">
+            <div class="checkbox-group">
+              <label class="custom-check">
+                <input type="checkbox" id="chk-alt">
+                <span class="checkmark"></span>
+                <span>Alt</span>
+              </label>
+              <label class="custom-check">
+                <input type="checkbox" id="chk-control">
+                <span class="checkmark"></span>
+                <span>Control</span>
+              </label>
+              <label class="custom-check">
+                <input type="checkbox" id="chk-shift">
+                <span class="checkmark"></span>
+                <span>Shift</span>
+              </label>
+              <label class="custom-check">
+                <input type="checkbox" id="chk-windows">
+                <span class="checkmark"></span>
+                <span>Windows</span>
+              </label>
+            </div>
+
+            <div class="radio-group">
+              <label class="custom-radio">
+                <input type="radio" name="specifier" id="radio-numbers" value="numbers" checked>
+                <span class="radiomark"></span>
+                <span data-i18n="options.specifier.numbers">Numbers (1 - 9, 0)</span>
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name="specifier" id="radio-functions" value="functions">
+                <span class="radiomark"></span>
+                <span data-i18n="options.specifier.functions">Function keys (F1 - F10)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Hotkey Creation Behavior -->
+        <div class="options-section">
+          <div class="options-section-label" data-i18n="options.section.creation">Creating new desktops via hotkeys:</div>
+          <div class="radio-group-creation">
+            <label class="custom-radio">
+              <input type="radio" name="hotkey-mode" id="radio-mode-prompt" value="prompt" checked>
+              <span class="radiomark"></span>
+              <span data-i18n="options.mode.prompt">Ask desktop type</span>
+            </label>
+            <label class="custom-radio">
+              <input type="radio" name="hotkey-mode" id="radio-mode-standard" value="standard">
+              <span class="radiomark"></span>
+              <span data-i18n="options.mode.standard">Always Standard</span>
+            </label>
+            <label class="custom-radio">
+              <input type="radio" name="hotkey-mode" id="radio-mode-sandbox" value="sandbox">
+              <span class="radiomark"></span>
+              <span data-i18n="options.mode.sandbox">Full Sandbox</span>
+            </label>
+            <label class="custom-radio">
+              <input type="radio" name="hotkey-mode" id="radio-mode-sandbox_window" value="sandbox_window">
+              <span class="radiomark"></span>
+              <span data-i18n="options.mode.sandboxWindow">Window Sandbox</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 3: Taskbar Visibility Toggle Hotkey -->
+        <div class="options-section">
+          <div class="options-section-label" data-i18n="options.section.taskbar">Taskbar visibility toggle:</div>
+          <div class="taskbar-hotkey-container">
+            <label class="custom-check">
+              <input type="checkbox" id="chk-taskbar-hotkey" checked>
+              <span class="checkmark"></span>
+              <span data-i18n="options.taskbar.enable">Enable toggle</span>
+            </label>
+            <div class="hotkey-recorder-box">
+              <button type="button" class="btn-hotkey-record" id="btn-record-taskbar-hotkey" data-i18n-title="options.hotkey.recordTitle" title="Click to change shortcut">
+                <span class="hotkey-kbd-badge" id="txt-taskbar-hotkey">Ctrl + Alt + B</span>
+              </button>
+              <button type="button" class="btn-hotkey-clear" id="btn-clear-taskbar-hotkey" data-i18n-title="options.hotkey.resetTitle" title="Reset to default">↺</button>
+            </div>
+          </div>
+          <div class="options-hint-text" data-i18n-html="options.taskbar.hint">
+            Click the button and press any shortcut (e.g. <kbd>Ctrl+Alt+B</kbd> or <kbd>Alt+Z</kbd>)
+          </div>
+        </div>
+
+        <!-- Section 4: OmniDesk Window Summon / Peek Hotkey -->
+        <div class="options-section">
+          <div class="options-section-label" data-i18n="options.section.summon">Quick summon OmniDesk (Peek &amp; Return):</div>
+          <div class="taskbar-hotkey-container">
+            <label class="custom-check">
+              <input type="checkbox" id="chk-summon-hotkey" checked>
+              <span class="checkmark"></span>
+              <span data-i18n="options.summon.enable">Summon window from any desktop</span>
+            </label>
+            <div class="hotkey-recorder-box">
+              <button type="button" class="btn-hotkey-record" id="btn-record-summon-hotkey" data-i18n-title="options.hotkey.recordTitle" title="Click to change shortcut">
+                <span class="hotkey-kbd-badge" id="txt-summon-hotkey">Ctrl + Alt + O</span>
+              </button>
+              <button type="button" class="btn-hotkey-clear" id="btn-clear-summon-hotkey" data-i18n-title="options.hotkey.resetTitle" title="Reset to default">↺</button>
+            </div>
+          </div>
+          <div class="options-hint-text" data-i18n-html="options.summon.hint">
+            Opens the control window from any desktop. Pressing again or <kbd>Esc</kbd> returns you back.
+          </div>
+        </div>
+      </div>
+
+      <div class="options-bottom-bar">
+        <label class="custom-check">
+          <input type="checkbox" id="chk-autostart">
+          <span class="checkmark"></span>
+          <span data-i18n="options.autostart">Launch automatically when Windows starts</span>
+        </label>
+        <div class="options-footer-actions">
+          <button class="btn btn-save" id="btn-save-options" data-i18n="options.save">OK</button>
+          <button class="btn btn-cancel" id="btn-cancel-options" data-i18n="options.cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create Desktop Type Selection -->
+  <div id="modal-create-desk" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-desk-title">Creating Desktop 3</div>
+        <button class="modal-btn-close" id="modal-create-close" data-i18n-title="modal.create.close" title="Close (Esc)">✕</button>
+      </div>
+      <div class="modal-sub" id="modal-desk-sub" data-i18n="modal.create.subStep1">Choose an isolation mode for the new desktop:</div>
+
+      <!-- Step 1: Base Type (Standard vs Sandbox) -->
+      <div class="desk-type-grid" id="create-step-base">
+        <!-- Standard Option -->
+        <div class="desk-type-card" id="btn-create-standard" tabindex="0">
+          <div class="desk-type-icon standard-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/>
+            </svg>
+          </div>
+          <div class="desk-type-meta">
+            <div class="desk-type-name" data-i18n-html="modal.create.standardName">Standard <span class="hotkey-pill">Enter</span></div>
+            <div class="desk-type-desc" data-i18n="modal.create.standardDesc">Shared system, shared files, and standard app launches.</div>
+          </div>
+        </div>
+
+        <!-- Sandbox Option -->
+        <div class="desk-type-card sandbox" id="btn-create-sandbox" tabindex="0">
+          <div class="desk-type-icon sandbox-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+            </svg>
+          </div>
+          <div class="desk-type-meta">
+            <div class="desk-type-name" data-i18n-html="modal.create.sandboxName">🛡️ Sandbox <span class="hotkey-pill purple">S</span></div>
+            <div class="desk-type-desc" data-i18n="modal.create.sandboxDesc">Sandbox: choose an isolated (Clean Room) or window-only environment.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Sandbox Choice (Isolated vs Window) -->
+      <div class="desk-type-grid hidden" id="create-step-sandbox">
+        <!-- Isolated Sandbox Option -->
+        <div class="desk-type-card sandbox" id="btn-create-sb-isolated" tabindex="0">
+          <div class="desk-type-icon sandbox-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+            </svg>
+          </div>
+          <div class="desk-type-meta">
+            <div class="desk-type-name" data-i18n-html="modal.create.sbIsolatedName">🛡️ Full Sandbox <span class="hotkey-pill purple">1</span></div>
+            <div class="desk-type-desc" data-i18n="modal.create.sbIsolatedDesc">Clean Room: separate AppData, caches, Temp, and clean browsers. For parallel accounts.</div>
+          </div>
+        </div>
+
+        <!-- Window Sandbox Option -->
+        <div class="desk-type-card window-sandbox" id="btn-create-sb-window" tabindex="0">
+          <div class="desk-type-icon window-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M4 3h16c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2zm0 4h16V5H4v2zm0 12h16V9H4v10z"/>
+            </svg>
+          </div>
+          <div class="desk-type-meta">
+            <div class="desk-type-name" data-i18n-html="modal.create.sbWindowName">🪟 Window Sandbox <span class="hotkey-pill blue">2</span></div>
+            <div class="desk-type-desc" data-i18n="modal.create.sbWindowDesc">Isolates windows and desktop only. AppData, profiles, bookmarks, and documents remain system (Main).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <label class="custom-check">
+          <input type="checkbox" id="chk-remember-hotkey-mode">
+          <span class="checkmark"></span>
+          <span data-i18n="modal.create.remember">Remember choice as default</span>
+        </label>
+        <div class="modal-footer-btns">
+          <button class="btn btn-cancel hidden" id="btn-back-step1" data-i18n="modal.create.back">← Back</button>
+          <button class="btn btn-cancel" id="btn-cancel-create" data-i18n="modal.create.cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Native Windows Virtual Desktops Warning -->
+  <div id="modal-native-vdesks" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <div class="modal-title" style="color: #f59e0b; display: flex; align-items: center; gap: 8px;">
+          <span>⚠️</span>
+          <span data-i18n="modal.vdesks.title">Windows Virtual Desktops</span>
+        </div>
+      </div>
+      <div class="modal-sub" data-i18n-html="modal.vdesks.body" style="font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 16px;">
+        Active Windows virtual desktops were detected on your system.<br><br>
+        OmniDesk creates isolated kernel hardware desktops (<strong>HDESK</strong>). Running Windows virtual desktops at the same time may hide windows and cause Explorer conflicts.<br><br>
+        <div class="vdesks-guide-box">
+          <div class="vdesks-guide-title">How to close manually:</div>
+          <ol class="vdesks-guide-list">
+            <li>Click <strong>"Close OmniDesk"</strong> below — the app will exit and restart Explorer via PowerShell.</li>
+            <li>After Explorer restarts, press <kbd class="vdesks-kbd">Win + Tab</kbd> on your keyboard.</li>
+            <li>Hover over extra desktops and click <strong>✕ (Close)</strong> until only <strong>"Desktop 1"</strong> remains (all windows will move to it).</li>
+            <li>Launch OmniDesk again.</li>
+          </ol>
+        </div>
+        Or close them right now in one click:
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: flex-end; align-items: center; gap: 10px;">
+        <button class="btn btn-cancel" id="btn-vdesks-exit" data-i18n="modal.vdesks.exit" data-i18n-title="modal.vdesks.exitTitle" title="Exit OmniDesk and restart Explorer via PowerShell">Close OmniDesk</button>
+        <button class="btn btn-save" id="btn-vdesks-autoclose" data-i18n="modal.vdesks.autoclose" data-i18n-title="modal.vdesks.autocloseTitle" title="Automatically collapse extra Windows desktops into Desktop 1">Close Automatically</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="i18n.js?v=1.0"></script>
+  <script src="app.js?v=2.9"></script>
+</body>
+</html>
