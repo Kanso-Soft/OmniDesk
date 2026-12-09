@@ -1,6 +1,6 @@
 # OmniDesk
 
-OmniDesk is a modern take on [Microsoft Sysinternals Desktops](https://learn.microsoft.com/en-us/sysinternals/downloads/desktops). It uses separate Win32 desktops in the current Windows session. Open a workspace from the desktop picker or set separate shortcuts for creating and switching desktops.
+OmniDesk manages separate Win32 desktops in the current Windows session. Open a workspace from the desktop picker or set separate shortcuts for creating and switching desktops.
 
 Download [OmniDesk for Windows](https://github.com/Kanso-Soft/OmniDesk/releases/latest).
 
